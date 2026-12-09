@@ -11,12 +11,17 @@ Optional:
     - description
     - integration_runtime_name
     - key
-    - key_key_vault_id (alternative to key - read from Key Vault instead)
-    - key_key_vault_secret_name (alternative to key - read from Key Vault instead)
+    - key_key_vault_id (with key_key_vault_secret_name, reads key from Key Vault instead)
+    - key_key_vault_secret_name (with key_key_vault_id, reads key from Key Vault instead)
     - parameters
     - key_vault_key (block):
         - linked_service_name (required)
         - secret_name (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -34,6 +39,12 @@ EOT
     key_vault_key = optional(object({
       linked_service_name = string
       secret_name         = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
